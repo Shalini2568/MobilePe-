@@ -1,0 +1,146 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Mobilepe.Master.cs" Inherits="Mobilepe.Mobilepe" %>
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+<style>
+    body { margin: 0; font-family: 'Outfit', sans-serif; background: #fbfbfd; padding-bottom: 80px; }
+    .navbar { 
+        display:flex; 
+        align-items:center; 
+        justify-content:center; 
+        background:#ffffff; 
+        padding:18px 36px; 
+        box-shadow:0 15px 40px rgba(0,0,0,0.04); 
+        border-radius:40px; 
+        margin: 24px auto;
+        width: fit-content;
+        gap: 40px;
+        position: sticky;
+        top: 24px;
+        z-index: 9999;
+    }
+    .nav-list { list-style:none; display:flex; gap:40px; margin:0; padding:0; align-items:center; }
+    .nav-list li a { text-decoration:none; color:#1d1d1f; font-weight:700; font-family:'Outfit',sans-serif; font-size: 17px; opacity: 0.7; transition: opacity 0.2s; }
+    .nav-list li a:hover { opacity: 1; }
+    .profile-menu { position:relative; display:flex; align-items:center; }
+    .profile-icon { width:32px; height:32px; border-radius:50%; background:#1d1d1f; color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; font-weight:800; font-size: 14px; }
+    .profile-dropdown { display:none; position:absolute; right:0; top:calc(100% + 12px); background:#fff; border:1px solid rgba(0,0,0,0.05); border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,0.08); min-width:180px; z-index:100; overflow:hidden; }
+    .profile-dropdown::before { content: ''; position: absolute; top: -12px; left: 0; right: 0; height: 12px; background: transparent; }
+    .profile-dropdown a { display:block; padding:12px 20px; color:#1d1d1f; text-decoration:none; font-family:'Outfit',sans-serif; font-size: 14px; font-weight: 600; }
+    .profile-dropdown a:hover { background:#f5f5f7; }
+    /* .profile-menu:hover .profile-dropdown { display:block; } Removed hover to make it clickable */
+    .profile-dropdown.show { display: block !important; }
+
+    /* Mobile Responsiveness for Navbar */
+    @media (max-width: 768px) {
+        .navbar {
+            flex-wrap: wrap;
+            padding: 12px 20px;
+            gap: 16px;
+            border-radius: 20px;
+            margin: 12px;
+            width: auto;
+            position: relative; /* Un-sticky on very small screens to save space */
+            top: 0;
+        }
+        .nav-list {
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+        .nav-list li a { font-size: 14px; }
+    }
+</style>
+<asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div>
+    <nav class="navbar">
+        <ul class="nav-list">
+            <%--<li><a href="javascript:history.back()" style="color: #007aff;">&larr; Back</a></li>--%>
+            <li id="navHome" runat="server"><a href="Home.aspx">Home</a></li>
+            <li><a href="Registration.aspx">Registration/Topup</a></li>
+            <li id="navLogout" runat="server" visible="false"><a href="Login.aspx?logout=1" style="color: #ff3b30;">Logout</a></li>
+          <%--  <li><a href="Refund.aspx">Refund</a></li>
+            <li><a href="View.aspx">View</a></li>--%>
+        </ul>
+        <div class="profile-menu" id="profileMenu" runat="server">
+            <div class="profile-icon" onclick="toggleProfileMenu(event)">A</div>
+            <div class="profile-dropdown" id="profileDropdown">
+                <a href="AddUser.aspx" id="createUserLink">Add User</a>
+                <a href="ChangePassword.aspx" id="changePwdLink">Change Password</a>
+                <a href="UserRights.aspx" id="userRightsLink">User Rights</a>
+                <a href="Login.aspx?logout=1" id="logoutLink">Logout</a>
+            </div>
+        </div>
+    </nav>
+    
+    <script>
+        function toggleProfileMenu(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var dropdown = document.getElementById('profileDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close the dropdown if the user clicks outside of it
+        window.addEventListener('click', function(event) {
+            if (!event.target.matches('.profile-icon') && !event.target.closest('.profile-dropdown')) {
+                var dropdowns = document.getElementsByClassName("profile-dropdown");
+                for (var i = 0; i < dropdowns.length; i++) {
+                    var openDropdown = dropdowns[i];
+                    if (openDropdown.classList.contains('show')) {
+                        openDropdown.classList.remove('show');
+                    }
+                }
+            }
+        });
+    </script>
+    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server"></asp:ContentPlaceHolder>
+</div>
+        <footer>
+            <div class="footer-content">
+                <p>&copy; 2026 Aamby Valley City | Secure Quantum Payments</p>
+            </div>
+        </footer>
+    </form>
+    <style>
+        footer {
+            width: 100%;
+            padding: 20px 0;
+            background-color: #f9f9f9;
+            border-top: 1px solid #eeeeee;
+            text-align: center;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            z-index: 9999;
+        }
+        .footer-content p {
+            margin: 0;
+            color: #86868b;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+    </style>
+
+<script>
+    // Silently check for and process new IDS transactions every 20 seconds
+    // as long as the application is open in any browser tab.
+    setInterval(function() {
+        fetch('ProcessIDSTransactions.ashx').catch(function(err) {
+            // ignore network errors if tab goes to sleep
+        });
+    }, 20000);
+</script>
+
+</body>
+</html>
