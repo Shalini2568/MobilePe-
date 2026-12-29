@@ -4,6 +4,22 @@
 
 ---
 
+## Screenshots
+
+### Login
+![Login page](<Login page.png>)
+
+### Registration
+![Registration](Registration.png)
+
+### Home
+![Home page](<Home page.png>)
+![Home page 2](<Home Page 2.png>)
+![Home page 3](<Home page 3.png>)
+
+### Refund
+![Refund](Refund.png)
+
 ## What It Does
 
 MobilePe is an internal e-wallet system deployed across Aamby Valley City. Instead of carrying cash, guests load money into their wallet at any registered outlet. From that point, their phone number becomes their payment method — staff enter the number at billing, the amount is deducted, and the guest receives a WhatsApp confirmation in seconds.
